@@ -86,7 +86,7 @@
 </summary>
 
 <div align="center">
-	تثبيت مباشر (غير متوفر) 
+	تثبيت مباشر (على متصفح Fair Fox) 
 </div>
 
 <div align="center">
