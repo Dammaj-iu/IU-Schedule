@@ -124,14 +124,14 @@
 - ثم التسجيل الإلكتروني >  المقررات المطروحة وفق الخطة
 <p align="center">
 <img src="./img/01.sys.jpg" width="600">
-<img src="./img/02.firstPage.jpg" width="600">
+<img src="./img/02.bulidSch.jpg" width="600">
 <br><br>
 </div>
 
 اختر بناء جدول:
 
 <p align="center">
-<img src="./img/03.bulidSch.jpg" width="600">
+<img src="./img/03.firstPage.jpg" width="600">
 <br><br>
 </div>
 
