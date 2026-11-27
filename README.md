@@ -124,7 +124,7 @@
 - ثم التسجيل الإلكتروني >  المقررات المطروحة وفق الخطة
 <p align="center">
 <img src="./img/01.sys.jpg" width="600">
-<img src="./img/03.bulidSch.jpg" width="600">
+<img src="./img/05.wayTast.jpg" width="600">
 <br><br>
 </div>
 
@@ -143,7 +143,7 @@
    إذا لم تظهر مقرراتك تلقائياً اذهب الى المقررات المسجلة عُد إلى نفس الصفحة 
 
 <p align="center">
-<img src="./img/05.wayTast.jpg" width="600">
+<img src="./img/03.bulidSch.jpg" width="600">
 <br><br>
 </div>
 
