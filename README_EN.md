@@ -160,13 +160,6 @@ Copy and download the sections and the schedule that was created
 ## Important Notes:
 - The extension works only on the Islamic University website.
 - The extension is an unofficial volunteer project, and it was created to help students organize and arrange their schedules.
-- This extension is one of the projects of the ASME Club – Islamic University Branch.
-
-<p align="center">
-<img src="./img/05-logo-asme.png" width="48">
-<br><br>
-</div>
-
 
 Developer: Abdulrahman DAMMAJ
 
