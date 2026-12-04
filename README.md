@@ -180,7 +180,7 @@ Privacy Policy
 </p>
 
 <p align="center" dir="rtl">
-الإصدار: V2.2 
+الإصدار: V6.1 
 </p>
 
 <!-- icon -->
