@@ -199,7 +199,7 @@ Version: V2.2
 [DownloadZip]: https://github.com/Dammaj-iu/IU-Schedule/releases/download/V2.2/03.Nasaq.V02.2.zip
 [DownloadZipFir]: https://github.com/Dammaj-iu/IU-Schedule/releases/download/V2.4/04.Nasaq.Firfox.V02.4.xpi
 [DownloadChromeExt]: https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj?utm_source=item-share-cb
-[DownloadFierfoxeExt]: https://addons.mozilla.org/en-GB/firefox/addon/نسق-رتب-جدولك/
+[DownloadFierfoxeExt]: https://addons.mozilla.org/en-GB/firefox/addon/نسق
 [firefox-android]: https://play.google.com/store/apps/details?id=org.mozilla.firefox
 [firefox-iphone]: https://apps.apple.com/us/app/firefox-private-web-browser/id989804926
 [googleChome]: https://play.google.com/store/apps/details?id=org.mozilla.firefox&pcampaignid=web_share
