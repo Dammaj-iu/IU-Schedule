@@ -13,6 +13,7 @@
 
 [![Chrome Download][WebStoreChrome]][DownloadChromeExt]
 [![Firefox][WebStoreFirefox]][DownloadFierfoxeExt]
+[![Chrome Download][WebStoreOrion]][DownloadOrionExt]
 </div>
 
 نسق هي إضافة ذكية لتنظيم الجداول الدراسية، تتيح إنشاء جدول افتراضي، مقارنة الشعب، واكتشاف التعارضات بسهولة قبل فتح فترة حذف وإضافة الشعب.
