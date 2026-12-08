@@ -9,16 +9,17 @@
     * { box-sizing: border-box; }
     body { margin: 0; padding: clamp(1.25rem, 4vw, 4rem); background: #f4f1eb; color: #211729; font: 1rem/1.55 system-ui, Tahoma, sans-serif; }
     main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: center; max-width: 68rem; min-height: calc(100svh - clamp(2.5rem, 8vw, 8rem)); margin-inline: auto; }
-    .brand { margin: 0 0 .9rem; font-size: clamp(1.65rem, 3.5vw, 2.75rem); font-weight: 850; }
+    .brand { margin: 0 0 .65rem; font-size: clamp(2.65rem, 6vw, 4rem); font-weight: 900; line-height: 1.15; }
     .headline { display: flex; align-items: center; justify-content: space-between; gap: clamp(.65rem, 2vw, 1.25rem); margin-bottom: 1.5rem; }
-    .headline img { display: block; flex: none; width: clamp(2.35rem, 5vw, 4rem); height: auto; }
-    h1 { margin: 0; font-size: clamp(2rem, 5.25vw, 4.6rem); font-weight: 900; line-height: 1.22; }
+    .headline img { display: block; flex: none; width: clamp(3.75rem, 9vw, 6.5rem); height: auto; }
+    h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 3.4rem); font-weight: 850; line-height: 1.25; }
     a { color: inherit; text-underline-offset: .2em; }
-    .chrome { display: inline-flex; align-items: center; justify-content: center; gap: 1.35rem; min-height: 3.5rem; padding: .7rem 1.65rem; border-radius: 999px; background: #bca2fa; font-size: clamp(1.15rem, 2.6vw, 1.85rem); font-weight: 800; text-decoration: none; }
-    .chrome:hover { background: #ad8ef5; }
+    .install-button { display: flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3.25rem; padding: .65rem 1rem; border-radius: 999px; background: #bca2fa; font-size: clamp(1rem, 2.3vw, 1.4rem); font-weight: 800; text-align: center; text-decoration: none; }
+    .install-button:hover { background: #ad8ef5; }
     a:focus-visible, summary:focus-visible { outline: 2px solid #6b409d; outline-offset: 4px; }
-    .mobile { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .65rem; }
-    .mobile a { min-height: 2.75rem; display: inline-flex; align-items: center; font-size: .9375rem; font-weight: 650; }
+    .mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .65rem; }
+    .platform { display: grid; gap: .2rem; text-align: center; }
+    .platform-name { color: #51475a; font-size: .875rem; }
     details { margin-top: .35rem; color: #51475a; }
     summary { cursor: pointer; width: fit-content; font-size: .9375rem; }
     .alternatives { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .45rem 0; }
@@ -35,8 +36,8 @@
       main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 27rem; min-height: 0; }
       .brand { margin-bottom: .65rem; }
       .headline { margin-bottom: 1.25rem; }
-      h1 { font-size: clamp(2rem, 7.5vw, 3rem); }
-      .chrome { width: 100%; }
+      h1 { font-size: clamp(1.55rem, 5.5vw, 2.5rem); }
+      .install-button { padding-inline: .55rem; }
       .calendar { width: 100%; }
     }
   </style>
@@ -49,10 +50,16 @@
         <h1>رتّب جدولك<br>قبل التسجيل</h1>
         <img src="./icons/icon128.1.png" width="128" height="128" alt="">
       </div>
-      <a class="chrome" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">ثبّت على كروم <span aria-hidden="true">←</span></a>
+      <a class="install-button" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">ثبّت على كروم <span aria-hidden="true">←</span></a>
       <nav class="mobile" aria-label="تثبيت نسق على الجوال">
-        <a href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">فايرفوكس لأندرويد</a>
-        <a href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">Orion للآيفون والآيباد</a>
+        <div class="platform">
+          <a class="install-button" href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">ثبّت على فايرفوكس</a>
+          <span class="platform-name">أندرويد</span>
+        </div>
+        <div class="platform">
+          <a class="install-button" href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">ثبّت على Orion</a>
+          <span class="platform-name">آيفون وآيباد</span>
+        </div>
       </nav>
       <details>
         <summary>روابط المتاجر والتنزيل</summary>
