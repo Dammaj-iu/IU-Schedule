@@ -11,9 +11,8 @@
 </p>
 <h1>نسق - رتب جدولك</h1> 
 
-[![Chrome Download][WebStoreChrome]][DownloadChromeExt]
-[![Firefox][WebStoreFirefox]][DownloadFierfoxeExt]
-[![Chrome Download][WebStoreOrion]][DownloadOrionExt]
+[![Chrome Web Store][WebStoreChrome]][DownloadChromeExt] [![Firefox for Android][WebStoreAndroid]][DownloadFierfoxeExt] [![Orion for iPhone and iPad][WebStoreOrion]][DownloadOrionExt]
+
 </div>
 
 نسق هي إضافة ذكية لتنظيم الجداول الدراسية، تتيح إنشاء جدول افتراضي، مقارنة الشعب، واكتشاف التعارضات بسهولة قبل فتح فترة حذف وإضافة الشعب.
@@ -186,6 +185,10 @@ Privacy Policy
 
 <!-- icon -->
 
+[WebStoreChrome]: https://img.shields.io/badge/Chrome-Web%20Store-007ec6?style=flat&logo=googlechrome&logoColor=white
+[WebStoreAndroid]: https://img.shields.io/badge/Android-Firefox-2e7d32?style=flat&logo=android&logoColor=white
+[WebStoreOrion]: https://img.shields.io/badge/iPhone%20%26%20iPad-Orion-6f42c1?style=flat&logo=apple&logoColor=white
+[DownloadOrionExt]: orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj
 [WebStoreChrome]: https://img.shields.io/badge/Chrome-Extensions-blue?logo=googlechrome&logoColor=white
 [WebStoreGitHub]: https://img.shields.io/badge/GitHub-Download-white?logo=github&logoColor=white
 [WebStoreFirefox]: https://img.shields.io/badge/Firefox-Add--ons-6F42C1?logo=firefoxbrowser&logoColor=white
@@ -201,9 +204,10 @@ Privacy Policy
 [DownloadZip]: https://github.com/Dammaj-iu/IU-Schedule/releases/download/V2.2/03.Nasaq.V02.2.zip
 [DownloadZipFir]: https://github.com/Dammaj-iu/IU-Schedule/releases/download/V2.4/04.Nasaq.Firfox.V02.4.xpi
 [DownloadChromeExt]: https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj?utm_source=item-share-cb
-[DownloadFierfoxeExt]: https://addons.mozilla.org/en-GB/firefox/addon/نسق
+[DownloadFierfoxeExt]: intent://addons.mozilla.org/en-GB/firefox/addon/%D9%86%D8%B3%D9%82/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-GB%2Ffirefox%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582%2F;end
 [firefox-android]: https://play.google.com/store/apps/details?id=org.mozilla.firefox
 [firefox-iphone]: https://apps.apple.com/us/app/firefox-private-web-browser/id989804926
 [googleChome]: https://play.google.com/store/apps/details?id=org.mozilla.firefox&pcampaignid=web_share
 <!-- Related pages -->
 
+0
