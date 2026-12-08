@@ -9,9 +9,10 @@
     * { box-sizing: border-box; }
     body { margin: 0; padding: clamp(1.25rem, 4vw, 4rem); background: #f4f1eb; color: #211729; font: 1rem/1.55 system-ui, Tahoma, sans-serif; }
     main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: center; max-width: 68rem; min-height: calc(100svh - clamp(2.5rem, 8vw, 8rem)); margin-inline: auto; }
-    .brand { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 850; }
-    .brand img { width: clamp(2.5rem, 5vw, 4rem); height: auto; }
-    h1 { margin: 0 0 1.8rem; font-size: clamp(2.2rem, 6.5vw, 5rem); font-weight: 900; line-height: 1.22; }
+    .brand { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 850; }
+    .headline { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: 1.8rem; }
+    .headline img { flex: none; width: clamp(2rem, 5vw, 4rem); height: auto; margin-top: .35rem; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6.5vw, 5rem); font-weight: 900; line-height: 1.22; }
     a { color: inherit; text-underline-offset: .2em; }
     .chrome { display: inline-flex; align-items: center; justify-content: center; gap: 1.35rem; min-height: 3.5rem; padding: .7rem 1.65rem; border-radius: 999px; background: #bca2fa; font-size: clamp(1.15rem, 2.6vw, 1.85rem); font-weight: 800; text-decoration: none; }
     .chrome:hover { background: #ad8ef5; }
@@ -33,7 +34,7 @@
     @media (max-width: 42rem) {
       main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .brand { margin-bottom: .65rem; }
-      h1 { margin-bottom: 1.25rem; }
+      .headline { margin-bottom: 1.25rem; }
       .calendar { width: min(100%, 27rem); margin-inline: auto; }
     }
   </style>
@@ -41,8 +42,11 @@
 <body>
   <main>
     <div class="intro">
-      <p class="brand"><img src="./icons/icon128.1.png" width="128" height="128" alt="">نسق</p>
-      <h1>رتّب جدولك<br>قبل التسجيل</h1>
+      <p class="brand">نسق</p>
+      <div class="headline">
+        <h1>رتّب جدولك<br>قبل التسجيل</h1>
+        <img src="./icons/icon128.1.png" width="128" height="128" alt="">
+      </div>
       <a class="chrome" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">ثبّت على كروم <span aria-hidden="true">←</span></a>
       <nav class="mobile" aria-label="تثبيت نسق على الجوال">
         <a href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">فايرفوكس لأندرويد</a>
