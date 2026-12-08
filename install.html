@@ -6,43 +6,59 @@
   <title>تثبيت نسق</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 2rem 1rem; background: #f1f7f5; color: #18372e; font: 1rem/1.65 system-ui, sans-serif; }
-    main { max-width: 32rem; margin-inline: auto; }
-    h1 { font-size: 2rem; margin: 0; }
-    p { margin: .25rem 0 1rem; }
-    section { margin-block: 1rem; padding: 1rem; border: 1px solid #cdded7; border-radius: .9rem; background: white; }
-    h2 { font-size: 1.125rem; margin: 0 0 .65rem; }
-    a { color: #215d50; text-underline-offset: .2em; }
-    .open { display: block; padding: .65rem .85rem; border-radius: .5rem; background: #18604f; color: white; font-weight: 700; text-align: center; text-decoration: none; }
-    .chrome { background: #1a5aba; }
-    .orion { background: #6340aa; }
-    .alternatives { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .65rem 0; }
+    body { margin: 0; padding: clamp(1.25rem, 4vw, 4rem); background: #f4f1eb; color: #211729; font: 1rem/1.55 system-ui, Tahoma, sans-serif; }
+    main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: center; max-width: 68rem; min-height: calc(100svh - clamp(2.5rem, 8vw, 8rem)); margin-inline: auto; }
+    .brand { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 850; }
+    h1 { margin: 0 0 1.8rem; font-size: clamp(2.2rem, 6.5vw, 5rem); font-weight: 900; line-height: 1.22; }
+    a { color: inherit; text-underline-offset: .2em; }
+    .chrome { display: inline-flex; align-items: center; justify-content: center; gap: 1.35rem; min-height: 3.5rem; padding: .7rem 1.65rem; border-radius: 999px; background: #bca2fa; font-size: clamp(1.15rem, 2.6vw, 1.85rem); font-weight: 800; text-decoration: none; }
+    .chrome:hover { background: #ad8ef5; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #6b409d; outline-offset: 4px; }
+    .mobile { display: flex; flex-wrap: wrap; gap: .35rem 1.05rem; margin-top: .9rem; }
+    .mobile a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650; }
+    details { margin-top: .65rem; }
+    summary { cursor: pointer; width: fit-content; }
+    .alternatives { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .45rem 0; }
+    .calendar { direction: ltr; display: grid; grid-template: repeat(10, 1fr) / repeat(7, 1fr); aspect-ratio: 1.09; border: 1px solid #c8c1c9; border-radius: 4px; background-image: linear-gradient(to right, transparent calc(100% - 1px), #d7d0d5 0), linear-gradient(to bottom, transparent calc(100% - 1px), #d7d0d5 0); background-size: calc(100% / 7) 100%, 100% 10%; }
+    .class { margin: 1px; border-radius: clamp(.3rem, 1.5vw, .85rem); background: #bca2fa; }
+    .class:nth-child(even) { background: #ffd8c3; }
+    .class:nth-child(1) { grid-area: 2 / 3 / span 2 / span 2; }
+    .class:nth-child(2) { grid-area: 4 / 1 / span 2 / 2; }
+    .class:nth-child(3) { grid-area: 7 / 2 / 8 / span 2; }
+    .class:nth-child(4) { grid-area: 5 / 5 / span 2 / span 2; }
+    .class:nth-child(5) { grid-area: 8 / 6 / span 2 / span 2; }
+    .class:nth-child(6) { grid-area: 9 / 2 / 10 / span 2; }
+    @media (max-width: 42rem) {
+      main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .brand { margin-bottom: .65rem; }
+      h1 { margin-bottom: 1.25rem; }
+      .calendar { width: min(100%, 27rem); margin-inline: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>تثبيت نسق</h1>
-    <p>افتح صفحة الإضافة في متصفح جهازك، ثم اضغط زر التثبيت.</p>
-    <section aria-labelledby="desktop">
-      <h2 id="desktop">الكمبيوتر</h2>
-      <a class="open chrome" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">تثبيت نسق على Google Chrome</a>
-    </section>
-    <section aria-labelledby="android">
-      <h2 id="android">أندرويد</h2>
-      <a class="open" href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">فتح نسق في Firefox</a>
-      <p class="alternatives">
-        <a href="https://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/">صفحة نسق على موزيلا</a>
-        <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">تنزيل Firefox</a>
-      </p>
-    </section>
-    <section aria-labelledby="ios">
-      <h2 id="ios">آيفون وآيباد</h2>
-      <a class="open orion" href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">فتح نسق في Orion</a>
-      <p class="alternatives">
-        <a href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">صفحة نسق في متجر Chrome</a>
-        <a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">تنزيل Orion</a>
-      </p>
-    </section>
+    <div class="intro">
+      <p class="brand">نسق</p>
+      <h1>رتّب جدولك<br>قبل التسجيل</h1>
+      <a class="chrome" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">ثبّت على كروم <span aria-hidden="true">←</span></a>
+      <nav class="mobile" aria-label="تثبيت نسق على الجوال">
+        <a href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">فايرفوكس لأندرويد</a>
+        <a href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">Orion للآيفون والآيباد</a>
+      </nav>
+      <details>
+        <summary>روابط المتاجر والتنزيل</summary>
+        <div class="alternatives">
+          <a href="https://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/">صفحة نسق على موزيلا</a>
+          <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">تنزيل Firefox</a>
+          <a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">تنزيل Orion</a>
+        </div>
+      </details>
+    </div>
+    <div class="calendar" aria-hidden="true">
+      <span class="class"></span><span class="class"></span><span class="class"></span>
+      <span class="class"></span><span class="class"></span><span class="class"></span>
+    </div>
   </main>
 </body>
 </html>
