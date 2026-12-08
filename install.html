@@ -1,101 +1,411 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تثبيت نسق</title>
-  <link rel="icon" type="image/png" href="./icons/icon128.1.png">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png">
+
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; padding: clamp(1rem, 5vw, 4rem); background: #f5f1ec; color: #211729; font: 1rem/1.6 system-ui, Tahoma, sans-serif; }
-    main { display: grid; justify-items: center; gap: clamp(1.4rem, 4vw, 2rem); width: min(100%, 43rem); padding: clamp(1.4rem, 6vw, 3rem); border: 1px solid #ded5e5; border-radius: 1.4rem; background: #fbf8f4; box-shadow: 0 16px 36px #21172912; }
-    .intro { width: 100%; text-align: start; }
-    .brand { display: block; width: 6rem; height: 6rem; margin: 0 0 .85rem; }
-    .screenshots { display: grid; justify-items: center; gap: .55rem; width: 100%; margin: 0; }
-    .screenshot-track { display: grid; width: 100%; overflow: hidden; border: 1px solid #ded5e5; border-radius: .65rem; background: #fff; }
-    .screenshot-slide { grid-area: 1 / 1; min-width: 0; visibility: hidden; background: #fff; }
-    .screenshot-slide.is-active { visibility: visible; z-index: 1; }
-    .screenshot-slide.is-revealing { visibility: visible; z-index: 2; }
-    .screenshot-slide img { display: block; width: 100%; aspect-ratio: 1.58; object-fit: contain; }
-    .slideshow-toggle[hidden] { display: none; }
-    .slideshow-toggle { border: 0; background: none; color: inherit; text-decoration: underline; font: inherit; font-size: .8125rem; cursor: pointer; }
-    .slideshow-toggle:focus-visible { outline: 2px solid #6340aa; outline-offset: 4px; }
-    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.2; }
-    .description { margin: .55rem 0 0; font-size: .8125rem; }
-    nav { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .65rem; }
-    .platform { display: grid; grid-template-rows: auto minmax(1.25rem, 1fr); align-content: start; gap: .25rem; }
-    .platform-links { display: flex; justify-content: center; align-items: center; text-align: center; font-size: .8125rem; line-height: 1.25rem; }
-    a { color: inherit; text-underline-offset: .18em; }
-    .install-button { display: grid; place-items: center; min-height: 2.8rem; padding: .5rem .95rem; border-radius: 999px; background: #e1ecff; color: #183c72; font-size: .9rem; font-weight: 700; text-decoration: none; }
-    .platform:first-child .install-button { background: #d2e3ff; }
-    .install-button > :is(.device-icon, span) { grid-area: 1 / 1; }
-    .device-icon { width: 1.15rem; height: 1.15rem; opacity: 0; }
-    .platform .install-button:focus-visible { background: #3967ab; color: #fff; }
-    .install-button:focus-visible .device-icon { opacity: 1; }
-    .install-button:focus-visible span { opacity: 0; }
-    @media (hover: hover) {
-      .platform .install-button:hover { background: #3967ab; color: #fff; }
-      .install-button:hover .device-icon { opacity: 1; }
-      .install-button:hover span { opacity: 0; }
+
+    body {
+      margin: 0;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: clamp(1rem, 5vw, 4rem);
+      background: #f5f1ec;
+      color: #211729;
+      font: 1rem/1.6 system-ui, Tahoma, sans-serif;
     }
-    a:focus-visible { outline: 2px solid #6340aa; outline-offset: 4px; }
+
+    main {
+      display: grid;
+      justify-items: center;
+      gap: clamp(1.4rem, 4vw, 2rem);
+      width: min(100%, 43rem);
+      padding: clamp(1.4rem, 6vw, 3rem);
+      border: 1px solid #ded5e5;
+      border-radius: 1.4rem;
+      background: #fbf8f4;
+      box-shadow: 0 16px 36px #21172912;
+    }
+
+    .intro {
+      width: 100%;
+      text-align: start;
+    }
+
+    .brand {
+      display: block;
+      width: 6rem;
+      height: 6rem;
+      margin: 0 0 .85rem;
+    }
+
+    .screenshots {
+      display: grid;
+      justify-items: center;
+      gap: .55rem;
+      width: 100%;
+      margin: 0;
+    }
+
+    .screenshot-track {
+      display: grid;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #ded5e5;
+      border-radius: .65rem;
+      background: #fff;
+    }
+
+    .screenshot-slide {
+      grid-area: 1 / 1;
+      min-width: 0;
+      visibility: hidden;
+      background: #fff;
+    }
+
+    .screenshot-slide.is-active {
+      visibility: visible;
+      z-index: 1;
+    }
+
+    .screenshot-slide.is-revealing {
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .screenshot-slide img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.58;
+      object-fit: contain;
+    }
+
+    .slideshow-toggle[hidden] {
+      display: none;
+    }
+
+    .slideshow-toggle {
+      border: 0;
+      background: none;
+      color: inherit;
+      text-decoration: underline;
+      font: inherit;
+      font-size: .8125rem;
+      cursor: pointer;
+    }
+
+    .slideshow-toggle:focus-visible {
+      outline: 2px solid #6340aa;
+      outline-offset: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .description {
+      margin: .55rem 0 0;
+      font-size: .8125rem;
+    }
+
+    nav {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: .65rem;
+    }
+
+    .platform {
+      display: grid;
+      grid-template-rows: auto minmax(1.25rem, 1fr);
+      align-content: start;
+      gap: .25rem;
+    }
+
+    .platform-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: .8125rem;
+      line-height: 1.25rem;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: .18em;
+    }
+
+    .install-button {
+      display: grid;
+      place-items: center;
+      min-height: 2.8rem;
+      padding: .5rem .95rem;
+      border-radius: 999px;
+      background: #e1ecff;
+      color: #183c72;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .platform:first-child .install-button {
+      background: #d2e3ff;
+    }
+
+    .install-button > :is(.device-icon, span) {
+      grid-area: 1 / 1;
+    }
+
+    .device-icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      opacity: 0;
+    }
+
+    .platform .install-button:focus-visible {
+      background: #3967ab;
+      color: #fff;
+    }
+
+    .install-button:focus-visible .device-icon {
+      opacity: 1;
+    }
+
+    .install-button:focus-visible span {
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      .platform .install-button:hover {
+        background: #3967ab;
+        color: #fff;
+      }
+
+      .install-button:hover .device-icon {
+        opacity: 1;
+      }
+
+      .install-button:hover span {
+        opacity: 0;
+      }
+    }
+
+    a:focus-visible {
+      outline: 2px solid #6340aa;
+      outline-offset: 4px;
+    }
+
     @media (max-width: 32rem) {
-      nav { grid-template-columns: minmax(0, 1fr); max-width: 19rem; margin-inline: auto; }
+      nav {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 19rem;
+        margin-inline: auto;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
+
     <div class="intro">
-      <img class="brand" src="./icons/icon128.1.png" width="96" height="96" alt="نسق">
+      <img
+        class="brand"
+        src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png"
+        width="96"
+        height="96"
+        alt="نسق"
+      >
+
       <h1>رتّب جدولك على كيفك</h1>
-      <p class="description">قارن الشعب واكتشف التعارضات قبل تثبيت جدولك الدراسي.</p>
+
+      <p class="description">
+        قارن الشعب واكتشف التعارضات قبل تثبيت جدولك الدراسي.
+      </p>
     </div>
+
     <nav aria-label="تثبيت نسق حسب المتصفح">
+
+      <!-- Windows -->
       <div class="platform">
-        <a class="install-button" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 4l9-1.2v8.5H2zm11-1.5L22 1v10.3h-9zM2 13.3h9v8.5l-9-1.3zm11 0h9V23l-9-1.2z"/></svg><span lang="en">Windows</span></a>
-        <div class="platform-links"><a href="https://www.google.com/chrome/">تنزيل Chrome</a></div>
+
+        <a class="install-button"
+           href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">
+
+          <svg class="device-icon"
+               viewBox="0 0 24 24"
+               aria-hidden="true"
+               focusable="false">
+            <path fill="currentColor"
+                  d="M2 4l9-1.2v8.5H2zm11-1.5L22 1v10.3h-9zM2 13.3h9v8.5l-9-1.3zm11 0h9V23l-9-1.2z"/>
+          </svg>
+
+          <span lang="en">Windows</span>
+        </a>
+
+        <div class="platform-links">
+          <a href="https://www.google.com/chrome/">
+            تنزيل Chrome
+          </a>
+        </div>
       </div>
+
+      <!-- Android -->
       <div class="platform">
-        <a class="install-button" href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17a9 9 0 0 1 3.4-7.1L4.7 7l1.2-.7 1.7 2.9a9 9 0 0 1 8.8 0l1.7-2.9 1.2.7-1.7 2.9A9 9 0 0 1 21 17z"/><path stroke="#e1ecff" stroke-width="1.8" stroke-linecap="round" d="M8.5 13h.01m6.99 0h.01"/></svg><span lang="en">Android</span></a>
-        <div class="platform-links"><a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">تنزيل <bdi lang="en">Firefox</bdi></a></div>
+
+        <a class="install-button"
+           href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">
+
+          <svg class="device-icon"
+               viewBox="0 0 24 24"
+               aria-hidden="true"
+               focusable="false">
+
+            <path fill="currentColor"
+                  d="M3 17a9 9 0 0 1 3.4-7.1L4.7 7l1.2-.7 1.7 2.9a9 9 0 0 1 8.8 0l1.7-2.9 1.2.7-1.7 2.9A9 9 0 0 1 21 17z"/>
+
+            <path stroke="#e1ecff"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  d="M8.5 13h.01m6.99 0h.01"/>
+          </svg>
+
+          <span lang="en">Android</span>
+        </a>
+
+        <div class="platform-links">
+          <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">
+            تنزيل <bdi lang="en">Firefox</bdi>
+          </a>
+        </div>
       </div>
+
+      <!-- iPhone -->
       <div class="platform">
-        <a class="install-button" href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span lang="en">iPhone</span></a>
-        <div class="platform-links"><a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">تنزيل <bdi lang="en">Orion</bdi></a></div>
+
+        <a class="install-button"
+           href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">
+
+          <svg class="device-icon"
+               viewBox="0 0 24 24"
+               aria-hidden="true"
+               focusable="false">
+
+            <rect x="6" y="2"
+                  width="12" height="20"
+                  rx="3" fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"/>
+
+            <path d="M10 18h4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"/>
+          </svg>
+
+          <span lang="en">iPhone</span>
+        </a>
+
+        <div class="platform-links">
+          <a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">
+            تنزيل <bdi lang="en">Orion</bdi>
+          </a>
+        </div>
       </div>
+
     </nav>
+
+    <!-- Screenshots -->
     <figure class="screenshots" aria-label="معاينة نسق">
+
       <div class="screenshot-track">
-        <div class="screenshot-slide is-active"><img src="./install-assets/offered-courses.png" alt="جدول المقررات والشعب المطروحة في بوابة الجامعة"></div>
-        <div class="screenshot-slide" aria-hidden="true"><img src="./install-assets/weekly-schedule.png" alt="الجدول الأسبوعي الافتراضي في إضافة نسق"></div>
-        <div class="screenshot-slide" aria-hidden="true"><img src="./install-assets/registered-courses.png" alt="قائمة المقررات المسجلة في بوابة الجامعة"></div>
-        <div class="screenshot-slide" aria-hidden="true"><img src="./install-assets/registered-schedule.png" alt="الجدول الأسبوعي للمقررات المسجلة في إضافة نسق"></div>
+
+        <div class="screenshot-slide is-active">
+          <img
+            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/offered-courses.png"
+            alt="جدول المقررات والشعب المطروحة في بوابة الجامعة"
+          >
+        </div>
+
+        <div class="screenshot-slide" aria-hidden="true">
+          <img
+            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/weekly-schedule.png"
+            alt="الجدول الأسبوعي الافتراضي في إضافة نسق"
+          >
+        </div>
+
+        <div class="screenshot-slide" aria-hidden="true">
+          <img
+            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-courses.png"
+            alt="قائمة المقررات المسجلة في بوابة الجامعة"
+          >
+        </div>
+
+        <div class="screenshot-slide" aria-hidden="true">
+          <img
+            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-schedule.png"
+            alt="الجدول الأسبوعي للمقررات المسجلة في إضافة نسق"
+          >
+        </div>
+
       </div>
-      <button class="slideshow-toggle" type="button" hidden>إيقاف التبديل</button>
+
+      <button class="slideshow-toggle" type="button" hidden>
+        إيقاف التبديل
+      </button>
+
     </figure>
   </main>
+
   <script>
-    const slides = [...document.querySelectorAll('.screenshot-slide')];
+    const slides = [
+      ...document.querySelectorAll('.screenshot-slide')
+    ];
+
     const toggle = document.querySelector('.slideshow-toggle');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const reducedMotion = matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
     let activeIndex = 0;
     let revealing = false;
     let rotation;
 
     function revealNextSlide() {
       if (revealing) return;
+
       const current = slides[activeIndex];
-      const nextIndex = (activeIndex + 1) % slides.length;
+
+      const nextIndex =
+        (activeIndex + 1) % slides.length;
+
       const next = slides[nextIndex];
 
       function showNextSlide() {
         current.classList.remove('is-active');
+
         current.setAttribute('aria-hidden', 'true');
+
         next.classList.add('is-active');
+
         next.classList.remove('is-revealing');
+
         next.removeAttribute('aria-hidden');
+
         activeIndex = nextIndex;
+
         revealing = false;
       }
 
@@ -105,11 +415,20 @@
       }
 
       revealing = true;
+
       next.classList.add('is-revealing');
-      const animation = next.animate([
-        { clipPath: 'inset(0 0 0 100%)' },
-        { clipPath: 'inset(0 0 0 0)' }
-      ], { duration: 400, easing: 'ease-in-out' });
+
+      const animation = next.animate(
+        [
+          { clipPath: 'inset(0 0 0 100%)' },
+          { clipPath: 'inset(0 0 0 0)' }
+        ],
+        {
+          duration: 400,
+          easing: 'ease-in-out'
+        }
+      );
+
       animation.onfinish = showNextSlide;
     }
 
@@ -120,16 +439,28 @@
     }
 
     function startRotation() {
-      rotation = window.setInterval(revealNextSlide, 3000);
+      rotation = window.setInterval(
+        revealNextSlide,
+        3000
+      );
+
       toggle.textContent = 'إيقاف العرض التلقائي';
     }
 
     toggle.hidden = false;
-    if (reducedMotion.matches) stopRotation();
-    else startRotation();
+
+    if (reducedMotion.matches) {
+      stopRotation();
+    } else {
+      startRotation();
+    }
+
     toggle.addEventListener('click', () => {
-      if (rotation === undefined) startRotation();
-      else stopRotation();
+      if (rotation === undefined) {
+        startRotation();
+      } else {
+        stopRotation();
+      }
     });
   </script>
 </body>
