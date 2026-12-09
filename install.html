@@ -9,6 +9,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; padding: clamp(1rem, 5vw, 4rem); background: #f5f1ec; color: #211729; font: 1rem/1.6 system-ui, Tahoma, sans-serif; }
     main { --card-padding: clamp(1.4rem, 6vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; justify-items: center; gap: clamp(1.4rem, 4vw, 2rem); width: min(100%, 43rem); padding: var(--card-padding); padding-block-end: .65rem; border: 1px solid #ded5e5; border-radius: 1.4rem; background: #fbf8f4; box-shadow: 0 16px 36px #21172912; }
+    .install-content { display: contents; }
     .intro { width: 100%; text-align: start; }
     .brand { display: block; width: 6rem; height: 6rem; margin: 0 0 .85rem; }
     .screenshots { min-width: 0; justify-self: stretch; margin: 0 calc(-1 * var(--card-padding)); }
@@ -64,9 +65,8 @@
     @media (max-width: 44rem) {
       html { scrollbar-gutter: stable both-edges; }
       body { grid-template-columns: minmax(0, 1fr); place-items: start center; padding: .875rem .75rem; }
-      main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: min(100%, 43rem); margin-inline: auto; min-height: calc(100svh - 1.75rem); align-content: start; }
-      .intro { text-align: center; }
-      .brand { margin-inline: auto; }
+      main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: min(100%, 43rem); margin-inline: auto; min-height: calc(100svh - 1.75rem); grid-template-rows: 1fr auto; }
+      .install-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 2rem); width: 100%; align-self: center; }
       .description, .platform-links { font-size: .875rem; }
       .screenshots { width: 100%; margin-inline: 0; }
       .screenshot-reel { grid-template-columns: minmax(0, 1fr); }
@@ -85,6 +85,7 @@
 </head>
 <body>
   <main>
+    <div class="install-content">
     <div class="intro">
       <img class="brand" src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png" width="96" height="96" alt="نسق">
       <h1>رتّب جدولك على طريقتك</h1>
@@ -126,6 +127,7 @@
         </div>
       </div>
     </figure>
+    </div>
     <footer class="support" lang="en" dir="ltr">
       <div class="support-links">
         <a href="https://www.linkedin.com/in/abdulrahman-dammaj-31b058289" aria-label="LinkedIn">
