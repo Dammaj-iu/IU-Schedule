@@ -62,11 +62,17 @@
     }
     a:focus-visible { outline: 2px solid #6340aa; outline-offset: 4px; }
     @media (max-width: 44rem) {
-      body { display: block; padding: .875rem .75rem; }
+      html { scrollbar-gutter: stable both-edges; }
+      body { grid-template-columns: minmax(0, 1fr); place-items: start center; padding: .875rem .75rem; }
       main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: min(100%, 43rem); margin-inline: auto; min-height: calc(100svh - 1.75rem); align-content: start; }
       .description, .platform-links { font-size: .875rem; }
-      .screenshot-track { --slide-width: 100%; }
+      .screenshots { width: 100%; margin-inline: 0; }
       .screenshot-reel { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 44rem) and (prefers-reduced-motion: no-preference) {
+      .screenshot-reel.is-looping { display: grid; transform: none !important; }
+      .is-looping .screenshot-slide:not(.is-current),
+      .is-looping .screenshot-slide[aria-hidden="true"] { display: none; }
     }
     @media (max-width: 24rem) {
       nav { gap: .4rem; }
@@ -133,6 +139,7 @@
     const reel = document.querySelector('.screenshot-reel');
     const slides = [...reel.children];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileLayout = matchMedia('(max-width: 44rem)');
     let activeIndex = 0;
     let autoplay;
 
@@ -163,6 +170,7 @@
       const end = slideOffset(activeIndex + 2);
       activeIndex = (activeIndex + 1) % slides.length;
       updateSelection();
+      if (mobileLayout.matches) return;
       reel.animate([{ transform: `translateX(${start})` }, { transform: `translateX(${end})` }], {
         duration: 650,
         easing: 'cubic-bezier(.2, .65, .3, 1)',
