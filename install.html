@@ -62,12 +62,11 @@
     }
     a:focus-visible { outline: 2px solid #6340aa; outline-offset: 4px; }
     @media (max-width: 44rem) {
-      body { display: block; padding: 0; }
-      main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: 100%; min-height: 100svh; align-content: start; }
+      body { display: block; padding: .875rem .75rem; }
+      main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: min(100%, 43rem); margin-inline: auto; min-height: calc(100svh - 1.75rem); align-content: start; }
       .description, .platform-links { font-size: .875rem; }
       .screenshot-track { --slide-width: 100%; }
       .screenshot-reel { grid-template-columns: minmax(0, 1fr); }
-      .screenshot-label { right: 50%; width: max-content; transform: translateX(50%); text-align: center; }
     }
     @media (max-width: 24rem) {
       nav { gap: .4rem; }
