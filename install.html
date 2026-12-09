@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,462 +5,179 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تثبيت نسق</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png">
-
   <style>
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      display: grid;
-      min-height: 100vh;
-      min-height: 100svh;
-      place-items: center;
-      padding: clamp(1rem, 5vw, 4rem);
-      background: #f5f1ec;
-      color: #211729;
-      font: 1rem/1.6 system-ui, Tahoma, sans-serif;
-    }
-
-    main {
-      display: grid;
-      justify-items: center;
-      gap: clamp(1.4rem, 4vw, 2rem);
-      width: min(100%, 43rem);
-      padding: clamp(1.4rem, 6vw, 3rem);
-      border: 1px solid #ded5e5;
-      border-radius: 1.4rem;
-      background: #fbf8f4;
-      box-shadow: 0 16px 36px #21172912;
-    }
-
-    .intro {
-      width: 100%;
-      text-align: start;
-    }
-
-    .brand {
-      display: block;
-      width: 6rem;
-      height: 6rem;
-      margin: 0 0 .85rem;
-    }
-
-    .screenshots {
-      display: grid;
-      justify-items: center;
-      gap: .55rem;
-      width: 100%;
-      margin: 0;
-    }
-
-    .screenshot-track {
-      display: grid;
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid #ded5e5;
-      border-radius: .65rem;
-      background: #fff;
-    }
-
-    .screenshot-slide {
-      grid-area: 1 / 1;
-      min-width: 0;
-      visibility: hidden;
-      background: #fff;
-    }
-
-    .screenshot-slide.is-active {
-      visibility: visible;
+    body { margin: 0; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; padding: clamp(1rem, 5vw, 4rem); background: #f5f1ec; color: #211729; font: 1rem/1.6 system-ui, Tahoma, sans-serif; }
+    main { --card-padding: clamp(1.4rem, 6vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; justify-items: center; gap: clamp(1.4rem, 4vw, 2rem); width: min(100%, 43rem); padding: var(--card-padding); padding-block-end: .65rem; border: 1px solid #ded5e5; border-radius: 1.4rem; background: #fbf8f4; box-shadow: 0 16px 36px #21172912; }
+    .intro { width: 100%; text-align: start; }
+    .brand { display: block; width: 6rem; height: 6rem; margin: 0 0 .85rem; }
+    .screenshots { min-width: 0; justify-self: stretch; margin: 0 calc(-1 * var(--card-padding)); }
+    .screenshot-track { --slide-width: 82%; --slide-gap: .65rem; width: 100%; overflow: hidden; direction: ltr; }
+    .screenshot-reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--slide-gap); padding: .4rem; }
+    .screenshot-slide { position: relative; min-width: 0; overflow: hidden; border: 1px solid #e1e7f0; border-radius: clamp(.8rem, 2.5vw, 1.5rem); }
+    .screenshot-slide[aria-hidden="true"] { display: none; }
+    .screenshot-slide img { display: block; width: 100%; aspect-ratio: 1.58; object-fit: contain; background: #fff; }
+    .screenshot-label {
+      position: absolute;
       z-index: 1;
-    }
-
-    .screenshot-slide.is-revealing {
-      visibility: visible;
-      z-index: 2;
-    }
-
-    .screenshot-slide img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1.58;
-      object-fit: contain;
-    }
-
-    .slideshow-toggle[hidden] {
-      display: none;
-    }
-
-    .slideshow-toggle {
-      border: 0;
-      background: none;
-      color: inherit;
-      text-decoration: underline;
-      font: inherit;
-      font-size: .8125rem;
-      cursor: pointer;
-    }
-
-    .slideshow-toggle:focus-visible {
-      outline: 2px solid #6340aa;
-      outline-offset: 4px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 5vw, 3rem);
-      line-height: 1.2;
-    }
-
-    .description {
-      margin: .55rem 0 0;
-      font-size: .8125rem;
-    }
-
-    nav {
-      display: grid;
-      width: 100%;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      gap: .65rem;
-    }
-
-    .platform {
-      display: grid;
-      grid-template-rows: auto minmax(1.25rem, 1fr);
-      align-content: start;
-      gap: .25rem;
-    }
-
-    .platform-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      font-size: .8125rem;
-      line-height: 1.25rem;
-    }
-
-    a {
-      color: inherit;
-      text-underline-offset: .18em;
-    }
-
-    .install-button {
-      display: grid;
-      place-items: center;
-      min-height: 2.8rem;
-      padding: .5rem .95rem;
-      border-radius: 999px;
-      background: #e1ecff;
+      right: 4%;
+      inset-block-end: 6%;
+      max-width: 92%;
       color: #183c72;
-      font-size: .9rem;
+      text-shadow: 0 1px 4px #fff, 0 0 7px #fff;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: clamp(1.15rem, 4vw, 1.8rem);
       font-weight: 700;
-      text-decoration: none;
+      line-height: 1.25;
     }
-
-    .platform:first-child .install-button {
-      background: #d2e3ff;
+    .screenshot-label :is(small, strong) { display: block; font-size: 1.12em; font-weight: 700; }
+    .screenshot-label small { color: #466580; font-size: .82em; font-weight: 400; }
+    .screenshot-label .caption-long-name { font-size: .7em; }
+    @media (prefers-reduced-motion: no-preference) {
+      .screenshot-reel.is-looping { display: flex; padding: 0; transform: translateX(var(--slide-offset)); }
+      .is-looping .screenshot-slide { display: block; flex: 0 0 var(--slide-width); opacity: .35; transition: opacity .65s ease; }
+      .is-looping .screenshot-slide.is-current { opacity: 1; }
     }
-
-    .install-button > :is(.device-icon, span) {
-      grid-area: 1 / 1;
-    }
-
-    .device-icon {
-      width: 1.15rem;
-      height: 1.15rem;
-      opacity: 0;
-    }
-
-    .platform .install-button:focus-visible {
-      background: #3967ab;
-      color: #fff;
-    }
-
-    .install-button:focus-visible .device-icon {
-      opacity: 1;
-    }
-
-    .install-button:focus-visible span {
-      opacity: 0;
-    }
-
+    .support { display: flex; flex-wrap: wrap; align-self: end; align-items: center; justify-content: center; gap: .25rem .65rem; width: fit-content; max-width: 100%; font-size: .875rem; }
+    .support-links { display: flex; align-items: center; flex: none; }
+    .support-links a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+    .support-links svg { width: 1.2rem; height: 1.2rem; fill: #000; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.2; }
+    .description { margin: .55rem 0 0; font-size: .8125rem; }
+    nav { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .65rem; }
+    .platform { display: grid; grid-template-rows: auto minmax(1.25rem, 1fr); align-content: start; gap: .25rem; }
+    .platform-links { display: flex; justify-content: center; align-items: center; text-align: center; font-size: .8125rem; line-height: 1.25rem; }
+    a { color: inherit; text-underline-offset: .18em; }
+    .install-button { display: grid; place-items: center; min-height: 2.8rem; padding: .5rem .95rem; border-radius: 999px; background: #e1ecff; color: #183c72; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    .platform:first-child .install-button { background: #d2e3ff; }
+    .install-button > :is(.device-icon, span) { grid-area: 1 / 1; }
+    .device-icon { width: 1.15rem; height: 1.15rem; opacity: 0; }
+    .platform .install-button:focus-visible { background: #3967ab; color: #fff; }
+    .install-button:focus-visible .device-icon { opacity: 1; }
+    .install-button:focus-visible span { opacity: 0; }
     @media (hover: hover) {
-      .platform .install-button:hover {
-        background: #3967ab;
-        color: #fff;
-      }
-
-      .install-button:hover .device-icon {
-        opacity: 1;
-      }
-
-      .install-button:hover span {
-        opacity: 0;
-      }
+      .platform .install-button:hover { background: #3967ab; color: #fff; }
+      .install-button:hover .device-icon { opacity: 1; }
+      .install-button:hover span { opacity: 0; }
     }
-
-    a:focus-visible {
-      outline: 2px solid #6340aa;
-      outline-offset: 4px;
+    a:focus-visible { outline: 2px solid #6340aa; outline-offset: 4px; }
+    @media (max-width: 44rem) {
+      body { display: block; padding: 0; }
+      main { --card-padding: clamp(.85rem, 4vw, 1.5rem); width: 100%; min-height: 100svh; align-content: start; }
+      .description, .platform-links { font-size: .875rem; }
+      .screenshot-track { --slide-width: 100%; }
+      .screenshot-reel { grid-template-columns: minmax(0, 1fr); }
     }
-
-    @media (max-width: 32rem) {
-      nav {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 19rem;
-        margin-inline: auto;
-      }
+    @media (max-width: 24rem) {
+      nav { gap: .4rem; }
+      .install-button { padding-inline: .3rem; }
+      .platform-links { font-size: .8125rem; }
     }
   </style>
 </head>
-
 <body>
   <main>
-
     <div class="intro">
-      <img
-        class="brand"
-        src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png"
-        width="96"
-        height="96"
-        alt="نسق"
-      >
-
+      <img class="brand" src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/icons/icon128.1.png" width="96" height="96" alt="نسق">
       <h1>رتّب جدولك على كيفك</h1>
-
-      <p class="description">
-        قارن الشعب واكتشف التعارضات قبل تثبيت جدولك الدراسي.
-      </p>
+      <p class="description">قارن الشعب واكتشف التعارضات قبل تثبيت جدولك الدراسي.</p>
     </div>
-
     <nav aria-label="تثبيت نسق حسب المتصفح">
-
-      <!-- Windows -->
       <div class="platform">
-
-        <a class="install-button"
-           href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj">
-
-          <svg class="device-icon"
-               viewBox="0 0 24 24"
-               aria-hidden="true"
-               focusable="false">
-            <path fill="currentColor"
-                  d="M2 4l9-1.2v8.5H2zm11-1.5L22 1v10.3h-9zM2 13.3h9v8.5l-9-1.3zm11 0h9V23l-9-1.2z"/>
-          </svg>
-
-          <span lang="en">Windows</span>
-        </a>
-
-        <div class="platform-links">
-          <a href="https://www.google.com/chrome/">
-            تنزيل Chrome
-          </a>
-        </div>
+        <a class="install-button" href="https://chromewebstore.google.com/detail/fnnaiebclbohpfcnngdlngcnpjjcailj"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 4l9-1.2v8.5H2zm11-1.5L22 1v10.3h-9zM2 13.3h9v8.5l-9-1.3zm11 0h9V23l-9-1.2z"/></svg><span lang="en">Windows</span></a>
+        <div class="platform-links"><a href="https://www.google.com/chrome/">تنزيل Chrome</a></div>
       </div>
-
-      <!-- Android -->
       <div class="platform">
-
-        <a class="install-button"
-           href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end">
-
-          <svg class="device-icon"
-               viewBox="0 0 24 24"
-               aria-hidden="true"
-               focusable="false">
-
-            <path fill="currentColor"
-                  d="M3 17a9 9 0 0 1 3.4-7.1L4.7 7l1.2-.7 1.7 2.9a9 9 0 0 1 8.8 0l1.7-2.9 1.2.7-1.7 2.9A9 9 0 0 1 21 17z"/>
-
-            <path stroke="#e1ecff"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  d="M8.5 13h.01m6.99 0h.01"/>
-          </svg>
-
-          <span lang="en">Android</span>
-        </a>
-
-        <div class="platform-links">
-          <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">
-            تنزيل <bdi lang="en">Firefox</bdi>
-          </a>
-        </div>
+        <a class="install-button" href="intent://addons.mozilla.org/en-US/android/addon/%D9%86%D8%B3%D9%82-%D8%B1%D8%AA%D8%A8-%D8%AC%D8%AF%D9%88%D9%84%D9%83/#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=https%3A%2F%2Faddons.mozilla.org%2Fen-US%2Fandroid%2Faddon%2F%25D9%2586%25D8%25B3%25D9%2582-%25D8%25B1%25D8%25AA%25D8%25A8-%25D8%25AC%25D8%25AF%25D9%2588%25D9%2584%25D9%2583%2F;end"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17a9 9 0 0 1 3.4-7.1L4.7 7l1.2-.7 1.7 2.9a9 9 0 0 1 8.8 0l1.7-2.9 1.2.7-1.7 2.9A9 9 0 0 1 21 17z"/><path stroke="#e1ecff" stroke-width="1.8" stroke-linecap="round" d="M8.5 13h.01m6.99 0h.01"/></svg><span lang="en">Android</span></a>
+        <div class="platform-links"><a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">تنزيل <bdi lang="en">Firefox</bdi></a></div>
       </div>
-
-      <!-- iPhone -->
       <div class="platform">
-
-        <a class="install-button"
-           href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj">
-
-          <svg class="device-icon"
-               viewBox="0 0 24 24"
-               aria-hidden="true"
-               focusable="false">
-
-            <rect x="6" y="2"
-                  width="12" height="20"
-                  rx="3" fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"/>
-
-            <path d="M10 18h4"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"/>
-          </svg>
-
-          <span lang="en">iPhone</span>
-        </a>
-
-        <div class="platform-links">
-          <a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">
-            تنزيل <bdi lang="en">Orion</bdi>
-          </a>
-        </div>
+        <a class="install-button" href="orion://open-url?url=https%3A%2F%2Fchromewebstore.google.com%2Fdetail%2Ffnnaiebclbohpfcnngdlngcnpjjcailj"><svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span lang="en">iPhone</span></a>
+        <div class="platform-links"><a href="https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200">تنزيل <bdi lang="en">Orion</bdi></a></div>
       </div>
-
     </nav>
-
-    <!-- Screenshots -->
     <figure class="screenshots" aria-label="معاينة نسق">
-
       <div class="screenshot-track">
-
-        <div class="screenshot-slide is-active">
-          <img
-            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/offered-courses.png"
-            alt="جدول المقررات والشعب المطروحة في بوابة الجامعة"
-          >
+        <div class="screenshot-reel">
+          <div class="screenshot-slide">
+            <img src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/offered-courses.png" alt="جدول المقررات والشعب المطروحة في بوابة الجامعة">
+            <span class="screenshot-label" dir="rtl"><small class="caption-long-name">المقررات</small> <strong>قبل</strong></span>
+          </div>
+          <div class="screenshot-slide">
+            <img src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/weekly-schedule.png" alt="الجدول الأسبوعي الافتراضي في إضافة نسق">
+            <span class="screenshot-label" dir="rtl"><small class="caption-long-name">المقررات</small> <strong>بعد</strong></span>
+          </div>
+          <div class="screenshot-slide">
+            <img src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-courses.png" alt="قائمة المقررات المسجلة في بوابة الجامعة">
+            <span class="screenshot-label" dir="rtl"><small>الجدول</small> <strong>قبل</strong></span>
+          </div>
+          <div class="screenshot-slide">
+            <img src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-schedule.png" alt="الجدول الأسبوعي للمقررات المسجلة في إضافة نسق">
+            <span class="screenshot-label" dir="rtl"><small>الجدول</small> <strong>بعد</strong></span>
+          </div>
         </div>
-
-        <div class="screenshot-slide" aria-hidden="true">
-          <img
-            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/weekly-schedule.png"
-            alt="الجدول الأسبوعي الافتراضي في إضافة نسق"
-          >
-        </div>
-
-        <div class="screenshot-slide" aria-hidden="true">
-          <img
-            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-courses.png"
-            alt="قائمة المقررات المسجلة في بوابة الجامعة"
-          >
-        </div>
-
-        <div class="screenshot-slide" aria-hidden="true">
-          <img
-            src="https://raw.githubusercontent.com/Dammaj-iu/IU-Schedule/main/install-assets/registered-schedule.png"
-            alt="الجدول الأسبوعي للمقررات المسجلة في إضافة نسق"
-          >
-        </div>
-
       </div>
-
-      <button class="slideshow-toggle" type="button" hidden>
-        إيقاف التبديل
-      </button>
-
     </figure>
+    <footer class="support" lang="en" dir="ltr">
+      <div class="support-links">
+        <a href="https://www.linkedin.com/in/abdulrahman-dammaj-31b058289" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.25-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.55v8.37h2.55v-4.93a1.4 1.4 0 0 1 2.8 0v4.93h2.77M6.88 8.56a1.68 1.68 0 1 0 0-3.36 1.68 1.68 0 0 0 0 3.36M8.15 18.5v-8.37H5.6v8.37h2.55Z"/></svg>
+        </a>
+        <a href="https://github.com/Dammaj-iu/IU-Schedule" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54l-.01-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.11 2.98.73.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08l-.01 3.1c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75z"/></svg>
+        </a>
+      </div>
+    </footer>
   </main>
-
   <script>
-    const slides = [
-      ...document.querySelectorAll('.screenshot-slide')
-    ];
-
-    const toggle = document.querySelector('.slideshow-toggle');
-
-    const reducedMotion = matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
+    const reel = document.querySelector('.screenshot-reel');
+    const slides = [...reel.children];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let activeIndex = 0;
-    let revealing = false;
-    let rotation;
+    let autoplay;
 
-    function revealNextSlide() {
-      if (revealing) return;
-
-      const current = slides[activeIndex];
-
-      const nextIndex =
-        (activeIndex + 1) % slides.length;
-
-      const next = slides[nextIndex];
-
-      function showNextSlide() {
-        current.classList.remove('is-active');
-
-        current.setAttribute('aria-hidden', 'true');
-
-        next.classList.add('is-active');
-
-        next.classList.remove('is-revealing');
-
-        next.removeAttribute('aria-hidden');
-
-        activeIndex = nextIndex;
-
-        revealing = false;
-      }
-
-      if (reducedMotion.matches || !next.animate) {
-        showNextSlide();
-        return;
-      }
-
-      revealing = true;
-
-      next.classList.add('is-revealing');
-
-      const animation = next.animate(
-        [
-          { clipPath: 'inset(0 0 0 100%)' },
-          { clipPath: 'inset(0 0 0 0)' }
-        ],
-        {
-          duration: 400,
-          easing: 'ease-in-out'
-        }
-      );
-
-      animation.onfinish = showNextSlide;
+    function copySlide(slide) {
+      const copy = slide.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
     }
 
-    function stopRotation() {
-      clearInterval(rotation);
-      rotation = undefined;
-      toggle.textContent = 'تشغيل العرض التلقائي';
+    reel.prepend(copySlide(slides.at(-1)));
+    reel.append(copySlide(slides[0]), copySlide(slides[1]));
+    const loopSlides = [...reel.children];
+
+    function slideOffset(position) {
+      return `calc((100% - var(--slide-width)) / 2 - ${position} * (var(--slide-width) + var(--slide-gap)))`;
     }
 
-    function startRotation() {
-      rotation = window.setInterval(
-        revealNextSlide,
-        3000
-      );
-
-      toggle.textContent = 'إيقاف العرض التلقائي';
+    function updateSelection() {
+      loopSlides.forEach((slide, position) => {
+        const originalIndex = (position + slides.length - 1) % slides.length;
+        slide.classList.toggle('is-current', originalIndex === activeIndex);
+      });
+      reel.style.setProperty('--slide-offset', slideOffset(activeIndex + 1));
     }
 
-    toggle.hidden = false;
-
-    if (reducedMotion.matches) {
-      stopRotation();
-    } else {
-      startRotation();
+    function advanceSlide() {
+      const start = slideOffset(activeIndex + 1);
+      const end = slideOffset(activeIndex + 2);
+      activeIndex = (activeIndex + 1) % slides.length;
+      updateSelection();
+      reel.animate([{ transform: `translateX(${start})` }, { transform: `translateX(${end})` }], {
+        duration: 650,
+        easing: 'cubic-bezier(.2, .65, .3, 1)',
+      });
     }
 
-    toggle.addEventListener('click', () => {
-      if (rotation === undefined) {
-        startRotation();
-      } else {
-        stopRotation();
-      }
-    });
+    function syncAutoplay() {
+      clearInterval(autoplay);
+      if (!reducedMotion.matches) autoplay = window.setInterval(advanceSlide, 3000);
+    }
+
+    updateSelection();
+    reel.classList.add('is-looping');
+    reducedMotion.addEventListener?.('change', syncAutoplay);
+    syncAutoplay();
   </script>
 </body>
 </html>
